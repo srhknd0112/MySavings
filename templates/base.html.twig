@@ -20,6 +20,15 @@
         {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        {% block NavBar %}
+        <div class="navbar">
+            <p class="btn_navbar{{ app.request.attributes.get('_route') == 'app_home' ? ' is-active' : '' }}" href="{{ path('app_home') }}"> Home</p>
+            {# mettre app_tontine #}
+            <p class="btn_navbar{{ app.request.attributes.get('_route') == 'app_tontine' ? ' is-active' : '' }}" href="{{ path('app_home') }}">Tontine</p>
+            {# mettre app_profile #}
+            <p class="btn_navbar{{ app.request.attributes.get('_route') == 'app_profile' ? ' is-active' : '' }}" href="{{ path('app_home') }}">Profile</p>
+            <p class="btn_deconexion" > Déconexion</p>
+        </div>
+        {% endblock %}
     </body>
 </html>
